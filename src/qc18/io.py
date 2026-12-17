@@ -16,13 +16,11 @@ def roi_of(path):
 
 
 def list_candidates(pred_dir, pattern="*"):
-    """One row per prediction file: roi, file, path. Prints candidates per ROI."""
+    """One row per prediction file: roi, file, path."""
     paths = sorted(p for p in Path(pred_dir).rglob(pattern) if p.is_file() and PRED_TAG in p.name)
-    df = pd.DataFrame({"roi": [roi_of(p) for p in paths],
-                       "file": [p.name for p in paths],
-                       "path": [str(p) for p in paths]})
-    print(df.groupby("roi").size().describe().to_string())
-    return df
+    return pd.DataFrame({"roi": [roi_of(p) for p in paths],
+                         "file": [p.name for p in paths],
+                         "path": [str(p) for p in paths]})
 
 
 def load(path, mmap=False):
