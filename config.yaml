@@ -1,0 +1,24 @@
+drive_root: /content/drive/MyDrive/1.8
+local_root: /content/data          # working copy on Colab's local disk
+seed: 0
+
+# Fill in from the challenge card. Each record is downloaded into data/raw/<dataset>/.
+zenodo:
+  vesicles: []                     # record IDs, e.g. [1234567]
+  placenta: []
+  lamellae: []                     # NOT record 21804785 (source of the proofread labels)
+
+# Fill in after 01_inventory shows the folder layout.
+datasets:
+  vesicles:
+    pred_glob: "*_pred_*"
+    image_dir: null
+    gt_dir: null
+  placenta:
+    pred_glob: "*_pred_*"
+    image_dir: null
+    gt_dir: null
+  lamellae:
+    pred_glob: "*_pred_*"
+    image_dir: null
+    key_csv: null
